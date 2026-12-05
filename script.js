@@ -14,6 +14,25 @@
     whatsappNumber: '917003440263',
   };
 
+  /* ------------------------------------------------------------------------
+     Google Form Auto-Submission Configuration
+     To auto-submit student enquiries to your Google Form when
+     "Generate WhatsApp Enquiry & Submit" is clicked:
+       1. Open your Google Form -> Get pre-filled link -> copy the formResponse
+          action URL (replace '/viewform' with '/formResponse').
+       2. Paste each input field's 'entry.XXXXXXXXX' ID below.
+     ------------------------------------------------------------------------ */
+  var GOOGLE_FORM_CONFIG = {
+    formResponseUrl: '',
+    fields: {
+      studentName: '',
+      phone: '',
+      center: '',
+      qualification: '',
+      course: '',
+    },
+  };
+
   var I18N = {
     en: {
       brandName: 'VIVEKANANDA SHIKSHAMANDIR',
@@ -27,7 +46,7 @@
       applyNow: 'Apply Now',
       mobileCall: 'Call 7003440263',
       mobileApply: 'Apply Now (Admission Fee ₹100)',
-      ribbonStatus: 'Admission Going On (ভর্তি চলছে!)',
+      ribbonStatus: 'Admission Going On (ভর্তি চলছে!) · Tally with GST Starting From January (জানুয়ারি থেকে শুরু)',
       ribbonFee: 'Admission Fee Only ₹100 (ভর্তি ফি মাত্র ১০০ টাকা)',
       ribbonCta: 'Register Online →',
       heroKicker: 'Affiliated by All India Yuva Computer Saksharata Mission (AIYCSM) · West Bengal',
@@ -37,6 +56,10 @@
       heroCtaCourses: 'Explore Courses',
       heroCtaWa: 'WhatsApp Enquiry',
       heroCtaApply: 'Online Admission',
+      heroJanTag: 'NEW BATCH · STARTING FROM JANUARY',
+      heroJanText:
+        'Tally Prime with GST (বাংলা ভাষায় · 6 Months Job-Oriented Course) — New batch starting from January! Limited 50 seats.',
+      heroJanBtn: 'Book January Seat →',
       heroProof1: '4 Centers in West Bengal (Main: Maslandapur)',
       heroProof2: 'Class 2 to Job-Oriented Diplomas',
       heroProof3: 'Helpline: 7003440263 / 8642895112',
@@ -89,6 +112,7 @@
       contactCheck1: 'Admission Fee Only ₹100 (ভর্তি ফি মাত্র ১০০ টাকা)',
       contactCheck2: 'All India Yuva Computer Saksharata Mission (AIYCSM) Certificate',
       contactCheck3: 'Hard Copy Certificate Home Delivery Available by Post',
+      contactCheck4: 'Tally with GST (বাংলা ভাষায়) New Batch Starting From January',
       helplineLabel: 'Call & WhatsApp Helpline',
       mainCenterLabel: 'Main Center (Maslandapur)',
       mainCenterAddr: 'Ram Sita Pally, Tetulia Road, Maslandapur, West Bengal',
@@ -116,6 +140,16 @@
       promoKicker: 'VIVEKANANDA SHIKSHAMANDIR · LATEST NOTICES & OFFERS',
       promoEnquireWa: 'Enquire Now (WhatsApp)',
       promoCallBtn: 'Call: 7003440263',
+      janUrgentBadge: 'STARTING FROM JANUARY · আগামী জানুয়ারি থেকে শুরু',
+      janDurationBadge: '6 Months Course · বাংলা ভাষায় · 100% Job-Oriented',
+      janBatchTitle: 'Tally Prime with GST (বাংলা ভাষায়) — New Batch Starting From January',
+      janBatchDesc:
+        'New batch starting from January! Master practical accounting from scratch in simple Bengali & English: Company Creation, Ledger, Voucher Entries, Inventory & Stock Management, GST Billing, P&L, Balance Sheet & Interview Q&A with Govt. Approved Certificate.',
+      janPoint1: 'New Batch Starting From January (Limited 50 Seats)',
+      janPoint2: 'Govt. Approved Certificate & Career / Job Support',
+      janPoint3: 'Practical Examples, GST Billing & Interview Q&A',
+      janBookBtn: 'Book January Tally Batch',
+      janWaBtn: 'WhatsApp for Jan Batch',
     },
     bn: {
       brandName: 'বিবেকানন্দ শিক্ষামন্দির',
@@ -129,7 +163,7 @@
       applyNow: 'এখনই ভর্তি হোন',
       mobileCall: 'কল করুন: 7003440263',
       mobileApply: 'এখনই ভর্তি হোন (ভর্তি ফি মাত্র ১০০ টাকা)',
-      ribbonStatus: 'ভর্তি চলছে! নতুন সেশনে রেজিস্ট্রেশন শুরু হয়েছে',
+      ribbonStatus: 'ভর্তি চলছে! আগামী জানুয়ারি থেকে Tally with GST নতুন ব্যাচ শুরু',
       ribbonFee: 'ভর্তি ফি মাত্র ১০০ টাকা • সীমিত আসন',
       ribbonCta: 'অনলাইনে রেজিস্ট্রেশন করুন →',
       heroKicker: 'অল ইন্ডিয়া যুবা কম্পিউটার সাক্ষরতা মিশন (AIYCSM) অনুমোদিত · পশ্চিমবঙ্গ',
@@ -139,6 +173,10 @@
       heroCtaCourses: 'সকল কোর্স দেখুন',
       heroCtaWa: 'হোয়াটসঅ্যাপে যোগাযোগ',
       heroCtaApply: 'অনলাইন ভর্তি ফর্ম',
+      heroJanTag: 'নতুন ব্যাচ · আগামী জানুয়ারি থেকে শুরু',
+      heroJanText:
+        'Tally Prime with GST (বাংলা ভাষায় · ৬ মাসের জব-অরিয়েন্টেড কোর্স) আগামী জানুয়ারি থেকে শুরু হচ্ছে! সীমিত ৫০টি আসন।',
+      heroJanBtn: 'জানুয়ারি ব্যাচে আসন বুক করুন →',
       heroProof1: 'পশ্চিমবঙ্গের ৪টি কেন্দ্র (প্রধান কেন্দ্র: মছলন্দপুর)',
       heroProof2: 'দ্বিতীয় শ্রেণী থেকে চাকরি-মুখী ডিপ্লোমা',
       heroProof3: 'হেল্পলাইন: 7003440263 / 8642895112',
@@ -191,6 +229,7 @@
       contactCheck1: 'ভর্তি ফি মাত্র ১০০ টাকা ও স্বল্প মাসিক ফি',
       contactCheck2: 'ভারত সরকার অনুমোদিত AIYCSM সার্টিফিকেট',
       contactCheck3: 'ডাকযোগে/পোস্টে সার্টিফিকেট হোম ডেলিভারি সুবিধা',
+      contactCheck4: 'আগামী জানুয়ারি থেকে Tally with GST (বাংলা ভাষায়) নতুন ব্যাচ শুরু',
       helplineLabel: 'কল ও হোয়াটসঅ্যাপ হেল্পলাইন',
       mainCenterLabel: 'প্রধান কেন্দ্র (মছলন্দপুর)',
       mainCenterAddr: 'রাম সীতা পল্লী, তেঁতুলিয়া রোড, মছলন্দপুর, পশ্চিমবঙ্গ',
@@ -218,6 +257,16 @@
       promoKicker: 'বিবেকানন্দ শিক্ষামন্দির · সর্বশেষ নোটিশ ও অফার',
       promoEnquireWa: 'ভর্তির তথ্য (হোয়াটসঅ্যাপ)',
       promoCallBtn: 'কল করুন: 7003440263',
+      janUrgentBadge: 'আগামী জানুয়ারি থেকে শুরু · সীমিত ৫০টি আসন',
+      janDurationBadge: '৬ মাসের কোর্স · বাংলা ভাষায় · ১০০% জব অরিয়েন্টেড',
+      janBatchTitle: 'Tally Prime with GST (বাংলা ভাষায়) — আগামী জানুয়ারি থেকে নতুন ব্যাচ শুরু',
+      janBatchDesc:
+        'আগামী জানুয়ারি থেকে নতুন ব্যাচ শুরু! একদম গোড়া থেকে প্রফেশনাল অ্যাকাউন্টিং শিখুন সহজ বাংলা ভাষায়: পরিচিতি ও ইনস্টলেশন, কোম্পানি ও লেজার ক্রিয়েশন, ভাউচার এন্ট্রি, ইনভেন্টরি ও স্টক, GST বিলিং, P&L, ব্যালেন্স শিট এবং ইন্টারভিউ Q&A সহ ভারত সরকার স্বীকৃত সার্টিফিকেট।',
+      janPoint1: 'ক্লাস শুরু: আগামী জানুয়ারি থেকে (সীমিত ৫০টি আসন)',
+      janPoint2: 'কোর্স শেষে ভারত সরকার স্বীকৃত সার্টিফিকেট ও কাজের সুযোগ',
+      janPoint3: 'প্র্যাকটিক্যাল উদাহরণ, GST বিলিং ও ইন্টারভিউ প্রস্তুতি',
+      janBookBtn: 'জানুয়ারি ব্যাচে ভর্তি হোন',
+      janWaBtn: 'জানুয়ারি ব্যাচের হোয়াটসঅ্যাপ',
     },
   };
 
@@ -409,21 +458,24 @@
       code: 'Tally Prime',
       title: {
         en: 'Tally Prime with GST (100% Job-Oriented)',
-        bn: 'ট্যালি প্রাইম ও GST — বাংলা ও ইংরেজি মাধ্যমে (১০০% জব অরিয়েন্টেড)',
+        bn: 'ট্যালি প্রাইম ও GST — বাংলা ভাষায় (১০০% জব অরিয়েন্টেড)',
       },
       category: 'accounting',
-      duration: { en: '6 Months', bn: '৬ মাস' },
-      mode: { en: 'Offline / Online Support · Practical', bn: 'অফলাইন ও অনলাইন সাপোর্ট · ১০০% গ্যারান্টি' },
+      duration: { en: '6 Months · From January', bn: '৬ মাস · জানুয়ারি থেকে শুরু' },
+      mode: {
+        en: 'Starting From January · Taught in Bengali & English · 100% Practical',
+        bn: 'আগামী জানুয়ারি থেকে শুরু · বাংলা ভাষায় · ১০০% গ্যারান্টি',
+      },
       summary: {
-        en: 'Professional accounting mastery taught clearly in Bengali & English: Company Creation, Ledger, Voucher, Inventory, GST Billing, P&L, Balance Sheet & Interview Q&A.',
-        bn: 'সম্পূর্ণ প্রফেশনাল লেভেল অ্যাকাউন্টিং: পরিচিতি ও ইনস্টলেশন, কোম্পানি ক্রিয়েশন, লেজার, ভাউচার, ইনভেন্টরি, GST বিলিং, P&L, ব্যালেন্স শিট এবং ইন্টারভিউ Q&A।',
+        en: 'New batch starting from January! Professional accounting mastery taught in Bengali & English: Company Creation, Ledger, Voucher, Inventory, GST Billing, P&L, Balance Sheet & Interview Q&A.',
+        bn: 'আগামী জানুয়ারি থেকে নতুন ব্যাচ শুরু! সম্পূর্ণ প্রফেশনাল অ্যাকাউন্টিং: পরিচিতি ও ইনস্টলেশন, কোম্পানি ক্রিয়েশন, লেজার, ভাউচার, ইনভেন্টরি, GST বিলিং, P&L, ব্যালেন্স শিট এবং ইন্টারভিউ Q&A।',
       },
       highlights: {
-        en: ['Company, Ledger & Group Creation', 'Voucher Entries & Inventory Stock', 'GST Billing, P&L & Balance Sheet', 'Practical Case Studies & Interview Q&A'],
-        bn: ['কোম্পানি ও লেজার ক্রিয়েশন', 'ভাউচার এন্ট্রি ও স্টক ম্যানেজমেন্ট', 'GST বিলিং, P&L ও ব্যালেন্স শিট', 'প্র্যাকটিক্যাল উদাহরণ ও ইন্টারভিউ প্রস্তুতি'],
+        en: ['New Batch Starting From January', 'Company, Ledger & Voucher Entries', 'GST Billing, Inventory, P&L & Balance Sheet', 'Govt. Certificate & Interview Q&A'],
+        bn: ['আগামী জানুয়ারি থেকে ক্লাস শুরু', 'কোম্পানি, লেজার ও ভাউচার এন্ট্রি', 'GST বিলিং, P&L ও ব্যালেন্স শিট', 'সরকারি সার্টিফিকেট ও কাজের সুযোগ'],
       },
       featured: true,
-      badgeText: { en: '100% Job-Oriented', bn: '১০০% জব অরিয়েন্টেড' },
+      badgeText: { en: 'Starts From January', bn: 'জানুয়ারি থেকে শুরু' },
     },
     {
       id: 'cfa',
@@ -921,6 +973,19 @@
 
     var mobileBarWaBtn = document.getElementById('mobileBarWaBtn');
     if (mobileBarWaBtn) mobileBarWaBtn.href = buildWhatsAppUrl(generalWaMsg);
+
+    var janWaBtn = document.getElementById('janWaBtn');
+    if (janWaBtn) {
+      var janWaMsg =
+        state.lang === 'en'
+          ? 'Hello ' +
+            INSTITUTE.nameEn +
+            ', I want to book a seat for the Tally with GST (6 Months) batch starting from January.'
+          : 'নমস্কার ' +
+            INSTITUTE.nameBn +
+            ', আগামী জানুয়ারি থেকে শুরু হতে চলা Tally with GST (৬ মাস · বাংলা ভাষায়) ব্যাচে ভর্তি হতে চাই। বিস্তারিত জানান।';
+      janWaBtn.href = buildWhatsAppUrl(janWaMsg);
+    }
 
     // Footer copyright
     var year = new Date().getFullYear();
@@ -1503,6 +1568,16 @@
 
       if (!valid) return;
 
+      var payload = {
+        studentName: studentName,
+        phone: '+91 ' + cleanPhone,
+        center: centerInput.value,
+        course: courseInput.value,
+        qualification: qualInput.value,
+      };
+
+      submitToGoogleForm(payload);
+
       var formattedMsg = [
         'New Admission Enquiry — ' + INSTITUTE.nameEn + ' (' + INSTITUTE.nameBn + ')',
         '----------------------------------------',
@@ -1597,6 +1672,79 @@
         });
       }
     });
+  }
+
+  // Silent Auto-Submission to Google Form via hidden iframe (works on all browsers incl. file://)
+  function submitToGoogleForm(payload) {
+    if (!GOOGLE_FORM_CONFIG || !GOOGLE_FORM_CONFIG.formResponseUrl) {
+      return false;
+    }
+
+    var url = String(GOOGLE_FORM_CONFIG.formResponseUrl).trim();
+    if (!/^https:\/\/docs\.google\.com\/forms\//.test(url)) {
+      return false;
+    }
+
+    // Auto-convert viewform URL to formResponse if needed
+    url = url.replace(/\/viewform(\?.*)?$/i, '/formResponse');
+
+    var iframeId = 'vsGoogleFormTargetFrame';
+    var iframe = document.getElementById(iframeId);
+    if (!iframe) {
+      iframe = document.createElement('iframe');
+      iframe.id = iframeId;
+      iframe.name = iframeId;
+      iframe.className = 'hidden';
+      iframe.setAttribute('aria-hidden', 'true');
+      iframe.tabIndex = -1;
+      document.body.appendChild(iframe);
+    }
+
+    var hiddenForm = document.createElement('form');
+    hiddenForm.method = 'POST';
+    hiddenForm.action = url;
+    hiddenForm.target = iframeId;
+    hiddenForm.className = 'hidden';
+
+    var fields = GOOGLE_FORM_CONFIG.fields || {};
+    var mapping = [
+      { entryKey: fields.studentName, value: payload.studentName },
+      { entryKey: fields.phone, value: payload.phone },
+      { entryKey: fields.center, value: payload.center },
+      { entryKey: fields.qualification, value: payload.qualification },
+      { entryKey: fields.course, value: payload.course },
+    ];
+
+    var hasFields = false;
+    for (var i = 0; i < mapping.length; i++) {
+      var entryName = mapping[i].entryKey ? String(mapping[i].entryKey).trim() : '';
+      if (!entryName) continue;
+      hasFields = true;
+      var input = document.createElement('input');
+      input.type = 'hidden';
+      input.name = entryName;
+      input.value = mapping[i].value || '';
+      hiddenForm.appendChild(input);
+    }
+
+    if (!hasFields) {
+      return false;
+    }
+
+    document.body.appendChild(hiddenForm);
+    try {
+      hiddenForm.submit();
+    } catch (_err) {
+      // Fail gracefully without interrupting WhatsApp enquiry flow
+    }
+
+    setTimeout(function () {
+      if (hiddenForm && hiddenForm.parentNode) {
+        hiddenForm.parentNode.removeChild(hiddenForm);
+      }
+    }, 1500);
+
+    return true;
   }
 
   // Clipboard helper with fallback for file:// protocol
@@ -1930,6 +2078,14 @@
      ======================================================================== */
   var PROMO_POSTERS = [
     {
+      src: './assets/aistudio/WhatsApp_Image_2026-11-24_at_6.07.41_PM__1__a7cd8528.jpeg',
+      title: {
+        en: 'Tally with GST (বাংলা ভাষায়) — Starting From January!',
+        bn: 'ট্যালি ও GST (বাংলা ভাষায়) — আগামী জানুয়ারি থেকে শুরু!',
+      },
+      topic: 'Tally Prime with GST (Starting From January)',
+    },
+    {
       src: './assets/aistudio/WhatsApp_Image_2026-11-24_at_6.07.41_PM_64cdd760.jpeg',
       title: {
         en: 'Admission Going On — Computer Training Courses',
@@ -1944,14 +2100,6 @@
         bn: 'ভর্তি ফি মাত্র ১০০ টাকা · রামকৃষ্ণ মিশন প্রাক্তনী পরিচালিত',
       },
       topic: '₹100 Admission Fee & Scholarship Batch',
-    },
-    {
-      src: './assets/aistudio/WhatsApp_Image_2026-11-24_at_6.07.41_PM__1__a7cd8528.jpeg',
-      title: {
-        en: 'Tally Prime with GST (6 Months · 100% Job-Oriented)',
-        bn: 'ট্যালি প্রাইম ও GST (৬ মাস · ১০০% জব অরিয়েন্টেড)',
-      },
-      topic: 'Tally Prime with GST (6 Months Course)',
     },
     {
       src: './assets/aistudio/WhatsApp_Image_2026-11-24_at_6.07.43_PM_9fe671b5.jpeg',
