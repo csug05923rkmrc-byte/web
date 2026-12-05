@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vivekananda Shikshamandir — Computer Training &amp; Academic Centre | West Bengal</title>
+    <meta
+      name="description"
+      content="Vivekananda Shikshamandir (বিবেকানন্দ শিক্ষামন্দির) — Premier Computer Training & Academic Coaching Centre in West Bengal, affiliated by All India Yuva Computer Saksharata Mission (AIYCSM). Govt. approved certificates, 100% practical classes."
+    />
+    <meta property="og:title" content="Vivekananda Shikshamandir — Computer Training & Academic Centre" />
+    <meta
+      property="og:description"
+      content="Build Your Career with Computer Education — স্বপ্ন আপনার, বাস্তবায়িত করার দায়িত্ব আমাদের! Govt. approved AIYCSM certificates, 100% practical training across our West Bengal centers (Main Center: Maslandapur)."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <!-- ===================================================================
+         A. HEADER & NAVIGATION BAR
+         =================================================================== -->
+    <header class="site-header">
+      <div class="container">
+        <div class="navbar-inner">
+          <!-- Brand Logo -->
+          <a href="#home" class="brand-link">
+            <div class="brand-emblem" aria-hidden="true">
+              <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 7v14" />
+                <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" />
+              </svg>
+              <span class="brand-cap-badge">
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" />
+                  <path d="M22 10v6" />
+                </svg>
+              </span>
+            </div>
+            <div class="brand-text">
+              <span class="brand-name" data-i18n="brandName">VIVEKANANDA SHIKSHAMANDIR</span>
+              <span class="brand-sub" data-i18n="brandSub">Computer Training Centre · AIYCSM Affiliated</span>
+            </div>
+          </a>
+
+          <!-- Desktop Nav Links -->
+          <nav class="nav-links" aria-label="Primary Navigation">
+            <a href="#home" class="nav-link" data-i18n="navHome">Home</a>
+            <a href="#about" class="nav-link" data-i18n="navAbout">About Us</a>
+            <a href="#courses" class="nav-link" data-i18n="navCourses">Courses</a>
+            <a href="#mentors" class="nav-link" data-i18n="navMentors">Mentors</a>
+            <a href="#centers" class="nav-link" data-i18n="navCenters">Centers</a>
+            <a href="#contact" class="nav-link" data-i18n="navContact">Contact</a>
+          </nav>
+
+          <!-- Desktop Actions -->
+          <div class="nav-actions">
+            <div class="lang-toggle" role="group" aria-label="Language Switcher">
+              <button type="button" class="lang-btn is-active" data-set-lang="en">EN</button>
+              <button type="button" class="lang-btn" data-set-lang="bn">বাংলা</button>
+            </div>
+
+            <a href="tel:+917003440263" class="nav-phone-btn tabular-nums" title="Call Vivekananda Shikshamandir">
+              <svg class="icon-sm text-crimson" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+              </svg>
+              <span>7003440263</span>
+            </a>
+
+            <button type="button" class="btn btn-crimson" data-open-modal="apply" data-i18n="applyNow">
+              Apply Now
+            </button>
+          </div>
+
+          <!-- Mobile Controls -->
+          <div class="mobile-controls">
+            <button type="button" class="mobile-lang-btn" id="mobileLangToggle" aria-label="Toggle Bengali or English">
+              বাংলা
+            </button>
+            <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Toggle navigation menu">
+              <svg id="menuIconOpen" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="4" y1="6" x2="20" y2="6" />
+                <line x1="4" y1="12" x2="20" y2="12" />
+                <line x1="4" y1="18" x2="20" y2="18" />
+              </svg>
+              <svg id="menuIconClose" class="hidden" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Drawer -->
+      <div id="mobileDrawer" class="mobile-drawer hidden">
+        <nav class="mobile-nav-list" aria-label="Mobile Navigation">
+          <a href="#home" class="mobile-nav-link" data-i18n="navHome">Home</a>
+          <a href="#about" class="mobile-nav-link" data-i18n="navAbout">About Us</a>
+          <a href="#courses" class="mobile-nav-link" data-i18n="navCourses">Courses</a>
+          <a href="#mentors" class="mobile-nav-link" data-i18n="navMentors">Mentors</a>
+          <a href="#centers" class="mobile-nav-link" data-i18n="navCenters">Centers</a>
+          <a href="#contact" class="mobile-nav-link" data-i18n="navContact">Contact</a>
+        </nav>
+        <div class="mobile-drawer-actions">
+          <a href="tel:+917003440263" class="btn btn-soft btn-block tabular-nums">
+            <svg class="icon-sm text-crimson" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+            </svg>
+            <span data-i18n="mobileCall">Call 7003440263</span>
+          </a>
+          <button type="button" class="btn btn-soft btn-block" data-open-promo data-i18n="viewOffersBtn">
+            View Latest Notices / Offers
+          </button>
+          <button type="button" class="btn btn-crimson btn-block" data-open-modal="apply" data-i18n="mobileApply">
+            Apply Now (Admission Fee ₹100)
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- ===================================================================
+           B. HERO SECTION
+           =================================================================== -->
+      <section id="home" class="hero-section">
+        <div class="hero-grid-bg" aria-hidden="true"></div>
+        <div class="hero-glow" aria-hidden="true"></div>
+
+        <!-- Urgent Admission Top Ribbon -->
+        <div class="admission-ribbon">
+          <div class="container">
+            <div class="admission-ribbon-inner">
+              <span data-i18n="ribbonStatus">Admission Going On (ভর্তি চলছে!)</span>
+              <span class="ribbon-sep" aria-hidden="true">•</span>
+              <span class="ribbon-fee" data-i18n="ribbonFee">Admission Fee Only ₹100 (ভর্তি ফি মাত্র ১০০ টাকা)</span>
+              <button type="button" class="ribbon-cta" data-open-modal="apply" data-i18n="ribbonCta">
+                Register Online →
+              </button>
+              <span class="ribbon-sep" aria-hidden="true">•</span>
+              <button type="button" class="ribbon-offers-btn" data-open-promo data-i18n="viewOffersBtn">
+                View Latest Notices / Offers
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="container hero-body">
+          <div class="hero-split">
+            <!-- Left Hero Copy -->
+            <div class="hero-left">
+              <div>
+                <p class="hero-kicker" data-i18n="heroKicker">
+                  Affiliated by All India Yuva Computer Saksharata Mission (AIYCSM) · West Bengal
+                </p>
+
+                <h1 class="hero-headline text-balance">
+                  <span data-i18n="heroHeadlineMain">Build Your Career with Computer Education</span>
+                  <span class="hero-headline-bn">স্বপ্ন আপনার, বাস্তবায়িত করার দায়িত্ব আমাদের!</span>
+                </h1>
+
+                <p class="hero-subtext" data-i18n="heroSubtext">
+                  Welcome to Vivekananda Shikshamandir (বিবেকানন্দ শিক্ষামন্দির) — operated by Ramakrishna Mission alumni, experienced school teachers, and senior IT professionals. Gain 100% practical computer skills with Govt. Approved Certificates valid across India for Government &amp; Private jobs.
+                </p>
+
+                <div class="hero-cta-row">
+                  <a href="#courses" class="btn btn-amber btn-lg">
+                    <span data-i18n="heroCtaCourses">Explore Courses</span>
+                    <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M5 12h14" />
+                      <path d="m12 5 7 7-7 7" />
+                    </svg>
+                  </a>
+
+                  <a
+                    id="heroWaBtn"
+                    href="https://wa.me/917003440263?text=Hello%20Vivekananda%20Shikshamandir%2C%20I%20would%20like%20to%20enquire%20about%20computer%20courses%20and%20admission."
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn-emerald btn-lg"
+                  >
+                    <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
+                    </svg>
+                    <span data-i18n="heroCtaWa">WhatsApp Enquiry</span>
+                  </a>
+
+                  <button type="button" class="btn btn-ghost-light btn-lg" data-open-modal="apply" data-i18n="heroCtaApply">
+                    Online Admission
+                  </button>
+                </div>
+              </div>
+
+              <div class="hero-proof-line">
+                <span class="hero-proof-item">
+                  <svg class="icon-sm text-amber" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10" />
+                    <path d="m9 12 2 2 4-4" />
+                  </svg>
+                  <span data-i18n="heroProof1">4 Centers in West Bengal (Main: Maslandapur)</span>
+                </span>
+                <span class="hero-proof-item">
+                  <svg class="icon-sm text-amber" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10" />
+                    <path d="m9 12 2 2 4-4" />
+                  </svg>
+                  <span data-i18n="heroProof2">Class 2 to Job-Oriented Diplomas</span>
+                </span>
+                <span class="hero-proof-item tabular-nums">
+                  <svg class="icon-sm text-amber" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10" />
+                    <path d="m9 12 2 2 4-4" />
+                  </svg>
+                  <span data-i18n="heroProof3">Helpline: 7003440263 / 8642895112</span>
+                </span>
+              </div>
+            </div>
+
+            <!-- Right Hero Visual Card -->
+            <div>
+              <div class="hero-visual-card">
+                <div class="hero-photo-wrap">
+                  <img
+                    src="./assets/extracted/computer_lab_hero.jpg"
+                    alt="Vivekananda Shikshamandir Modern Practical Computer Lab"
+                    class="hero-photo"
+                    referrerpolicy="no-referrer"
+                  />
+                  <div class="hero-photo-scrim" aria-hidden="true"></div>
+                  <div class="hero-photo-caption">
+                    <p class="hero-photo-kicker" data-i18n="heroLabKicker">Hands-On Practical Lab</p>
+                    <p class="hero-photo-branches" data-i18n="heroLabBranches">
+                      Maslandapur (Main Center) · Dankuni · Dumdum Cantt · Belgharia
+                    </p>
+                  </div>
+                </div>
+                <div class="hero-stats-strip">
+                  <div class="hero-stat-cell">
+                    <p class="hero-stat-val tabular-nums">₹100</p>
+                    <p class="hero-stat-label" data-i18n="statFee">Admission Fee</p>
+                  </div>
+                  <div class="hero-stat-cell hero-stat-cell-mid">
+                    <p class="hero-stat-val hero-stat-val-white tabular-nums">20+</p>
+                    <p class="hero-stat-label" data-i18n="statCourses">Career Courses</p>
+                  </div>
+                  <div class="hero-stat-cell">
+                    <p class="hero-stat-val tabular-nums">100%</p>
+                    <p class="hero-stat-label" data-i18n="statPractical">Practical Lab</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Full-Width 4-Column Trust Highlights Row -->
+          <div class="trust-strip">
+            <div class="trust-item">
+              <div class="trust-icon-box" aria-hidden="true">
+                <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="8" r="6" />
+                  <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" />
+                </svg>
+              </div>
+              <div>
+                <p class="trust-title" data-i18n="trust1Title">Govt. Approved Certificate</p>
+                <p class="trust-sub" data-i18n="trust1Sub">Affiliated by AIYCSM · All India Valid</p>
+              </div>
+            </div>
+
+            <div class="trust-item">
+              <div class="trust-icon-box" aria-hidden="true">
+                <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="20" height="14" x="2" y="3" rx="2" />
+                  <path d="M8 21h8" />
+                  <path d="M12 17v4" />
+                  <path d="m9 10 2 2 4-4" />
+                </svg>
+              </div>
+              <div>
+                <p class="trust-title" data-i18n="trust2Title">100% Practical Training</p>
+                <p class="trust-sub" data-i18n="trust2Sub">Individual PCs &amp; Separate Batches</p>
+              </div>
+            </div>
+
+            <div class="trust-item">
+              <div class="trust-icon-box" aria-hidden="true">
+                <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" />
+                  <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" />
+                </svg>
+              </div>
+              <div>
+                <p class="trust-title" data-i18n="trust3Title">Affordable Fees &amp; Scholarship</p>
+                <p class="trust-sub" data-i18n="trust3Sub">Admission Fee Only ₹100</p>
+              </div>
+            </div>
+
+            <div class="trust-item">
+              <div class="trust-icon-box" aria-hidden="true">
+                <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 13V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v12c0 1.1.9 2 2 2h8" />
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                  <path d="m16 19 2 2 4-4" />
+                </svg>
+              </div>
+              <div>
+                <p class="trust-title" data-i18n="trust4Title">Hard Copy Certificate Delivery</p>
+                <p class="trust-sub" data-i18n="trust4Sub">Sent directly to your home by Post</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           C. KEY HIGHLIGHTS / WHY CHOOSE US (6-CARD GRID)
+           =================================================================== -->
+      <section id="about" class="section section-slate">
+        <div class="container">
+          <div class="section-header">
+            <p class="section-kicker" data-i18n="aboutKicker">Why Choose Vivekananda Shikshamandir</p>
+            <h2 class="section-title text-balance" data-i18n="aboutTitle">
+              Academic Discipline Meets Job-Ready Practical Computer Training
+            </h2>
+            <p class="section-subtitle" data-i18n="aboutSub">
+              From Class 2 school students to Post-Madhyamik learners, college graduates, homemakers, and job seekers — every batch is designed for real skill mastery and nationwide certificate recognition.
+            </p>
+          </div>
+
+          <div id="highlightsGrid" class="highlights-grid"></div>
+
+          <!-- Special Batch & Certificate Home Delivery Spotlights -->
+          <div class="spotlights-grid">
+            <div class="spotlight-madhyamik">
+              <div class="spotlight-madhyamik-content">
+                <div>
+                  <p class="spotlight-kicker-amber" data-i18n="madhyamikKicker">
+                    Post-Madhyamik Special Batch · 3 &amp; 6 Months
+                  </p>
+                  <h3 class="spotlight-heading-white text-balance" data-i18n="madhyamikTitle">
+                    Turn Post-Exam Holidays into a Certified Computer Advantage
+                  </h3>
+                  <p class="spotlight-desc-light" data-i18n="madhyamikDesc">
+                    Build essential MS Office, Internet, Typing &amp; foundational IT skills with an AIYCSM Govt. Approved Certificate that supports Class XI–XII studies and future exams.
+                  </p>
+                </div>
+                <div>
+                  <button
+                    type="button"
+                    class="btn btn-amber"
+                    data-open-modal="apply"
+                    data-preset-course="Certificate / Basic Computer Course / CCC"
+                  >
+                    <span data-i18n="madhyamikBtn">Book Post-Madhyamik Seat</span>
+                    <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M5 12h14" />
+                      <path d="m12 5 7 7-7 7" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+              <div class="spotlight-photo-wrap">
+                <img
+                  src="./assets/extracted/classroom_practical.jpg"
+                  alt="Students learning in practical batch at Vivekananda Shikshamandir"
+                  class="spotlight-photo"
+                  referrerpolicy="no-referrer"
+                />
+              </div>
+            </div>
+
+            <div class="spotlight-cert">
+              <div>
+                <div class="cert-kicker-row">
+                  <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+                    <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+                    <path d="m9 15 2 2 4-4" />
+                  </svg>
+                  <span data-i18n="certKicker">AIYCSM Affiliation · Certificate Home Delivery</span>
+                </div>
+                <h3 class="spotlight-heading-navy" data-i18n="certTitle">
+                  Need a Valid Computer Certificate for Govt. or Private Jobs?
+                </h3>
+                <p class="spotlight-desc-dark" data-i18n="certDesc">
+                  Already know computers or enrolling fresh? Complete your structured assessment at Vivekananda Shikshamandir and receive your Govt. approved hard-copy certificate delivered safely to your home address by Post.
+                </p>
+              </div>
+              <div class="cert-footer-row">
+                <button type="button" class="text-link-btn" data-open-modal="certificate" data-i18n="certBtn">
+                  Certificate Verification Details
+                </button>
+                <span class="muted-meta" data-i18n="certValid">Valid Across India</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           D. INTERACTIVE COURSE CATALOG
+           =================================================================== -->
+      <section id="courses" class="section section-white">
+        <div class="container">
+          <div class="catalog-header-row">
+            <div class="section-header">
+              <p class="section-kicker" data-i18n="coursesKicker">Interactive Course Catalog · AIYCSM Certified</p>
+              <h2 class="section-title text-balance" data-i18n="coursesTitle">
+                Courses Designed for School Excellence, Govt. Exams &amp; IT Careers
+              </h2>
+            </div>
+
+            <div class="search-box">
+              <label for="courseSearchInput" class="sr-only">Search courses</label>
+              <svg class="icon-sm search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" />
+              </svg>
+              <input
+                type="text"
+                id="courseSearchInput"
+                class="search-input"
+                placeholder="Search ADCA, Tally, Python, Class 12..."
+                autocomplete="off"
+              />
+              <button type="button" id="courseSearchClear" class="search-clear-btn hidden" aria-label="Clear search">
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="18" y1="6" x2="6" y2="18" />
+                  <line x1="6" y1="6" x2="18" y2="18" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Category Tabs -->
+          <div id="courseCategoryTabs" class="filter-tabs" role="tablist" aria-label="Course Categories"></div>
+
+          <!-- Courses Grid -->
+          <div id="coursesGrid" class="courses-grid"></div>
+
+          <!-- Empty State -->
+          <div id="coursesEmptyState" class="empty-state hidden">
+            <p class="empty-state-title" data-i18n="emptyCoursesTitle">No matching courses found.</p>
+            <p class="empty-state-desc" data-i18n="emptyCoursesDesc">
+              Try clearing your search or selecting All Courses.
+            </p>
+            <button type="button" id="resetCoursesBtn" class="btn btn-navy empty-state-btn" data-i18n="emptyCoursesBtn">
+              Show All Courses
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           E. OUR MENTORS & FACULTY SECTION
+           =================================================================== -->
+      <section id="mentors" class="section section-slate">
+        <div class="container">
+          <div class="section-header">
+            <p class="section-kicker" data-i18n="mentorsKicker">Our Mentors &amp; Lead Faculty</p>
+            <h2 class="section-title text-balance" data-i18n="mentorsTitle">
+              Learn Directly from Experienced Teachers &amp; Industry IT Professionals
+            </h2>
+            <p class="section-subtitle" data-i18n="mentorsSub">
+              Vivekananda Shikshamandir is guided by dedicated educators and senior technologists who combine strong academic fundamentals with real-world corporate expertise.
+            </p>
+          </div>
+
+          <div id="mentorsGrid" class="mentors-grid"></div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           F. OUR CENTERS / BRANCHES SECTION
+           =================================================================== -->
+      <section id="centers" class="section section-white">
+        <div class="container">
+          <div class="section-header">
+            <p class="section-kicker" data-i18n="centersKicker">Our Centers · Main Center: Maslandapur</p>
+            <h2 class="section-title text-balance" data-i18n="centersTitle">
+              Visit Your Nearest Vivekananda Shikshamandir Center
+            </h2>
+            <p class="section-subtitle" data-i18n="centersSub">
+              All branches offer standardized AIYCSM curriculum, dedicated practical lab hours, and direct mentor support. Certificate home delivery by post is available across West Bengal.
+            </p>
+          </div>
+
+          <div id="centersGrid" class="centers-grid"></div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           G. ONLINE REGISTRATION / QUICK ENQUIRY SECTION
+           =================================================================== -->
+      <section id="contact" class="section section-slate section-last">
+        <div class="container">
+          <div class="contact-grid">
+            <!-- Left Helpline Column -->
+            <div class="contact-info-panel">
+              <div>
+                <p class="contact-kicker" data-i18n="contactKicker">Admission Going On · Limited Seats</p>
+                <h2 class="contact-heading text-balance" data-i18n="contactHeading">
+                  Start Your Journey at Vivekananda Shikshamandir
+                </h2>
+                <p class="contact-lead" data-i18n="contactLead">
+                  Fill in the quick enquiry form to generate a ready-to-send WhatsApp application, or call our admission desk directly for batch timings and scholarship eligibility.
+                </p>
+
+                <ul class="contact-checklist">
+                  <li class="contact-check-item">
+                    <svg class="icon-sm text-amber" style="margin-top:3px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="12" cy="12" r="10" />
+                      <path d="m9 12 2 2 4-4" />
+                    </svg>
+                    <span data-i18n="contactCheck1">Admission Fee Only ₹100 (ভর্তি ফি মাত্র ১০০ টাকা)</span>
+                  </li>
+                  <li class="contact-check-item">
+                    <svg class="icon-sm text-amber" style="margin-top:3px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="12" cy="12" r="10" />
+                      <path d="m9 12 2 2 4-4" />
+                    </svg>
+                    <span data-i18n="contactCheck2">All India Yuva Computer Saksharata Mission (AIYCSM) Certificate</span>
+                  </li>
+                  <li class="contact-check-item">
+                    <svg class="icon-sm text-amber" style="margin-top:3px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="12" cy="12" r="10" />
+                      <path d="m9 12 2 2 4-4" />
+                    </svg>
+                    <span data-i18n="contactCheck3">Hard Copy Certificate Home Delivery Available by Post</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="contact-details-box">
+                <div class="contact-detail-row">
+                  <svg class="icon-md text-amber" style="margin-top:2px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                  </svg>
+                  <div>
+                    <p class="contact-detail-label" data-i18n="helplineLabel">Call &amp; WhatsApp Helpline</p>
+                    <div class="contact-phones tabular-nums">
+                      <a href="tel:+917003440263">7003440263</a>
+                      <span style="opacity:0.35">/</span>
+                      <a href="tel:+918642895112">8642895112</a>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="contact-detail-row">
+                  <svg class="icon-md text-amber" style="margin-top:2px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                    <circle cx="12" cy="10" r="3" />
+                  </svg>
+                  <div>
+                    <p class="contact-detail-label" data-i18n="mainCenterLabel">Main Center (Maslandapur)</p>
+                    <p class="contact-address-val" data-i18n="mainCenterAddr">
+                      Ram Sita Pally, Tetulia Road, Maslandapur, West Bengal
+                    </p>
+                  </div>
+                </div>
+
+                <a
+                  id="contactWaBtn"
+                  href="https://wa.me/917003440263?text=Hello%20Vivekananda%20Shikshamandir%2C%20I%20want%20to%20enquire%20about%20admission%20and%20course%20fees."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-emerald btn-block"
+                >
+                  <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
+                  </svg>
+                  <span data-i18n="contactWaDirect">Chat Directly on WhatsApp</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Right Inline Form Panel -->
+            <div class="contact-form-panel">
+              <div class="form-panel-head">
+                <div>
+                  <h3 class="form-panel-title" data-i18n="formTitle">Online Registration / Quick Enquiry</h3>
+                  <p class="form-panel-sub" data-i18n="formSub">
+                    Select your preferred branch and course to get instant batch &amp; fee guidance.
+                  </p>
+                </div>
+                <span class="official-desk-tag">
+                  <svg class="icon-sm text-amber" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+                    <path d="m9 12 2 2 4-4" />
+                  </svg>
+                  <span data-i18n="officialDesk">Official Desk</span>
+                </span>
+              </div>
+
+              <div id="inlineFormMount"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===================================================================
+         H. FOOTER
+         =================================================================== -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <!-- Institute Brand & Phones -->
+          <div>
+            <div class="brand-link">
+              <div class="brand-emblem" style="border:1px solid rgba(255,255,255,0.16)" aria-hidden="true">
+                <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 7v14" />
+                  <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" />
+                </svg>
+              </div>
+              <div>
+                <p class="footer-brand-name">VIVEKANANDA SHIKSHAMANDIR</p>
+                <p class="footer-brand-bn">বিবেকানন্দ শিক্ষামন্দির</p>
+              </div>
+            </div>
+
+            <p class="footer-motto" data-i18n="footerMotto">Learn Today... Build a Better Tomorrow...</p>
+
+            <p class="footer-about" data-i18n="footerAbout">
+              Computer Training Centre &amp; Academic Coaching operated by Ramakrishna Mission alumni, experienced school teachers, and IT professionals. Affiliated by All India Yuva Computer Saksharata Mission (AIYCSM).
+            </p>
+
+            <div class="footer-phones tabular-nums">
+              <a href="tel:+917003440263" class="footer-phone-pill">
+                <svg class="icon-sm text-amber" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                </svg>
+                <span>7003440263</span>
+              </a>
+              <a href="tel:+918642895112" class="footer-phone-pill">
+                <svg class="icon-sm text-amber" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                </svg>
+                <span>8642895112</span>
+              </a>
+            </div>
+            <p class="footer-phone-note" data-i18n="footerCallNote">
+              Call &amp; WhatsApp available on 7003440263 / 8642895112
+            </p>
+          </div>
+
+          <!-- Quick Links -->
+          <div>
+            <h3 class="footer-col-title" data-i18n="footerQuickLinks">Quick Links</h3>
+            <ul class="footer-links">
+              <li><a href="#courses" class="footer-link" data-i18n="flCourses">Explore All Courses</a></li>
+              <li><a href="#mentors" class="footer-link" data-i18n="flMentors">Our Mentors &amp; Faculty</a></li>
+              <li><a href="#centers" class="footer-link" data-i18n="flCenters">Our 4 Center Locations</a></li>
+              <li>
+                <button type="button" class="footer-link" data-open-modal="certificate" data-i18n="flCert">
+                  Certificate Verification Info
+                </button>
+              </li>
+              <li>
+                <button type="button" class="footer-link" data-open-modal="policy" data-i18n="flPolicy">
+                  Admission Policy (₹100 Fee)
+                </button>
+              </li>
+              <li>
+                <button type="button" class="footer-link" data-open-promo data-i18n="viewOffersBtn">
+                  View Latest Notices / Offers
+                </button>
+              </li>
+              <li>
+                <button type="button" class="footer-link footer-link-highlight" data-open-modal="apply" data-i18n="flRegister">
+                  Online Registration Form
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Branch List -->
+          <div>
+            <h3 class="footer-col-title" data-i18n="footerBranchesTitle">Branch Locations</h3>
+            <ul id="footerBranchesList" class="footer-branches"></ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p id="footerCopyright"></p>
+          <p data-i18n="footerAffil">Affiliated by All India Yuva Computer Saksharata Mission (AIYCSM)</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Desktop Floating WhatsApp Chat Button -->
+    <a
+      id="floatingWaBtn"
+      href="https://wa.me/917003440263?text=Hello%20Vivekananda%20Shikshamandir%2C%20I%20would%20like%20to%20enquire%20about%20courses%20and%20admission."
+      target="_blank"
+      rel="noopener noreferrer"
+      class="floating-wa-btn"
+      aria-label="Chat with Vivekananda Shikshamandir on WhatsApp"
+    >
+      <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
+      </svg>
+      <span data-i18n="floatWa">WhatsApp Us</span>
+    </a>
+
+    <!-- Mobile Sticky Bottom Call & WhatsApp Bar -->
+    <div class="mobile-sticky-bar">
+      <a href="tel:+917003440263" class="mobile-bar-btn mobile-bar-call tabular-nums">
+        <svg class="icon-sm text-amber" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+        </svg>
+        <span data-i18n="mobBarCall">Call Now</span>
+      </a>
+      <a
+        id="mobileBarWaBtn"
+        href="https://wa.me/917003440263?text=Hello%20Vivekananda%20Shikshamandir%2C%20I%20would%20like%20to%20enquire%20about%20courses%20and%20admission."
+        target="_blank"
+        rel="noopener noreferrer"
+        class="mobile-bar-btn mobile-bar-wa"
+      >
+        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
+        </svg>
+        <span data-i18n="mobBarWa">WhatsApp Chat</span>
+      </a>
+    </div>
+
+    <!-- ===================================================================
+         MODAL DIALOG (Online Admission / Certificate Info / Admission Policy)
+         =================================================================== -->
+    <div id="infoModalBackdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <div>
+            <p id="modalKicker" class="modal-kicker">VIVEKANANDA SHIKSHAMANDIR</p>
+            <h3 id="modalTitle" class="modal-title">Online Registration &amp; Quick Enquiry</h3>
+          </div>
+          <button type="button" id="modalCloseBtn" class="modal-close-btn" aria-label="Close modal">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+        <div id="modalBody" class="modal-body"></div>
+      </div>
+    </div>
+
+    <!-- ===================================================================
+         PROMOTIONAL SLIDING POPUP MODAL (8 Posters Auto-Carousel)
+         =================================================================== -->
+    <div id="promoModalBackdrop" class="modal-backdrop promo-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="promoModalTitle">
+      <div class="promo-dialog" id="promoDialog">
+        <!-- Header Bar -->
+        <div class="promo-header">
+          <div class="promo-header-text">
+            <span class="promo-kicker" data-i18n="promoKicker">VIVEKANANDA SHIKSHAMANDIR · LATEST NOTICES &amp; OFFERS</span>
+            <h3 id="promoModalTitle" class="promo-title">Admission Going On — Computer Courses</h3>
+          </div>
+          <div class="promo-header-right">
+            <span id="promoCounter" class="promo-counter tabular-nums" aria-live="polite">1 / 8</span>
+            <button type="button" id="promoCloseBtn" class="promo-close-btn" aria-label="Close notices popup">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Sliding Poster Carousel Stage -->
+        <div class="promo-stage" id="promoStage">
+          <div class="promo-track" id="promoTrack"></div>
+
+          <button type="button" id="promoPrevBtn" class="promo-arrow promo-arrow-prev" aria-label="Previous poster">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m15 18-6-6 6-6" />
+            </svg>
+          </button>
+
+          <button type="button" id="promoNextBtn" class="promo-arrow promo-arrow-next" aria-label="Next poster">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m9 18 6-6-6-6" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Pagination Dots -->
+        <div class="promo-pagination-bar">
+          <div id="promoDots" class="promo-dots" role="tablist" aria-label="Poster slides"></div>
+        </div>
+
+        <!-- Direct Action Bar Below Poster -->
+        <div class="promo-action-bar">
+          <a
+            id="promoWaBtn"
+            href="https://wa.me/917003440263"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-emerald promo-action-btn"
+          >
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
+            </svg>
+            <span data-i18n="promoEnquireWa">Enquire Now (WhatsApp)</span>
+          </a>
+
+          <a href="tel:+917003440263" class="btn btn-navy promo-action-btn tabular-nums">
+            <svg class="icon-sm text-amber" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+            </svg>
+            <span data-i18n="promoCallBtn">Call: 7003440263</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <script src="./script.js" defer></script>
+  </body>
+</html>
