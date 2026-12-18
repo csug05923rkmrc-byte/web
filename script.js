@@ -33,6 +33,30 @@
     },
   };
 
+  /* ------------------------------------------------------------------------
+     Post-Madhyamik Mock Test & Admission Form Backend Config
+     NOTE on Passport Size Photo:
+       - Google Forms /formResponse CANNOT accept binary file uploads directly
+         without a logged-in Google account on docs.google.com.
+       - To save BOTH the text fields AND the Passport Photo directly to
+         Google Sheets + Google Drive, deploy a Google Apps Script Web App
+         and paste its URL into `appsScriptWebAppUrl`.
+       - Alternatively, paste a Google Form `/formResponse` URL + `entry.*`
+         IDs below to log the 5 text fields automatically (while the photo
+         is previewed and attached via WhatsApp).
+     ------------------------------------------------------------------------ */
+  var MADHYAMIK_FORM_CONFIG = {
+    appsScriptWebAppUrl: '',
+    googleFormResponseUrl: '',
+    fields: {
+      studentName: '',
+      guardianName: '',
+      madhyamikYear: '',
+      annualIncome: '',
+      whatsapp: '',
+    },
+  };
+
   var I18N = {
     en: {
       brandName: 'VIVEKANANDA SHIKSHAMANDIR',
@@ -84,7 +108,7 @@
       madhyamikTitle: 'Turn Post-Exam Holidays into a Certified Computer Advantage',
       madhyamikDesc:
         'Build essential MS Office, Internet, Typing & foundational IT skills with an AIYCSM Govt. Approved Certificate that supports Class XI–XII studies and future exams.',
-      madhyamikBtn: 'Book Post-Madhyamik Seat',
+      madhyamikBtn: 'Register for Mock Test & Seat',
       certKicker: 'AIYCSM Affiliation · Certificate Home Delivery',
       certTitle: 'Need a Valid Computer Certificate for Govt. or Private Jobs?',
       certDesc:
@@ -116,6 +140,7 @@
       helplineLabel: 'Call & WhatsApp Helpline',
       mainCenterLabel: 'Main Center (Maslandapur)',
       mainCenterAddr: 'Ram Sita Pally, Tetulia Road, Maslandapur, West Bengal',
+      mainCenterMapLink: 'View Exact Location on Google Maps',
       contactWaDirect: 'Chat Directly on WhatsApp',
       formTitle: 'Online Registration / Quick Enquiry',
       formSub: 'Select your preferred branch and course to get instant batch & fee guidance.',
@@ -150,6 +175,25 @@
       janPoint3: 'Practical Examples, GST Billing & Interview Q&A',
       janBookBtn: 'Book January Tally Batch',
       janWaBtn: 'WhatsApp for Jan Batch',
+      madhFormKicker: 'Post-Madhyamik Mock Test & Scholarship Admission · Maslandapur',
+      madhFormHeading: 'Register for Post-Madhyamik Computer Mock Test & Admission',
+      madhFormSub:
+        'Use the days after your Madhyamik exam productively with practical computer training. Appear for the Sunday Mock Test (Syllabus: Math & G.I.) to win up to 100% Free Course Scholarship.',
+      madhExamTag: 'MOCK TEST · SUNDAY AFTER MADHYAMIK EXAM',
+      madhSyllabusTag: 'Syllabus: Math & G.I.',
+      madhRank1: '1st Student',
+      madhPrize1: '100% Free Course',
+      madhRank2: '2nd Student',
+      madhPrize2: '50% Fee Discount',
+      madhRank3: '3rd Student',
+      madhPrize3: '25% Fee Discount',
+      madhRank4: 'All Participants',
+      madhPrize4: '10% Fee Discount',
+      madhVenueNote:
+        'Maslandapur, Ram Sita Pally - 743289 · Taught by Ramakrishna Mission Alumni (100% Practical) · Govt. Approved AIYCSM Certificate',
+      madhPanelTitle: 'Post-Madhyamik Mock Test & Admission Form',
+      madhPanelSub: 'Fill in all required details and upload a passport-size photo to register.',
+      madhLimitedSeats: 'Limited Seats',
     },
     bn: {
       brandName: 'বিবেকানন্দ শিক্ষামন্দির',
@@ -201,7 +245,7 @@
       madhyamikTitle: 'মাধ্যমিক পরীক্ষার পর ছুটির সময়ে শিখে নিন বেসিক থেকে অ্যাডভান্সড কম্পিউটার',
       madhyamikDesc:
         'এই কোর্সটি পরবর্তীকালে একাদশ-দ্বাদশ শ্রেণীর পড়াশোনা এবং যেকোনো চাকরির পরীক্ষায় আপনাকে অনেক এগিয়ে রাখবে।',
-      madhyamikBtn: 'বিশেষ ব্যাচে আসন বুক করুন',
+      madhyamikBtn: 'মক টেস্ট ও ভর্তির আবেদন করুন',
       certKicker: 'AIYCSM অনুমোদন · ডাকযোগে সার্টিফিকেট',
       certTitle: 'চাকরি, অফিস, রেলওয়ে বা স্কুলের জন্য কম্পিউটার সার্টিফিকেট খুঁজছেন?',
       certDesc:
@@ -233,6 +277,7 @@
       helplineLabel: 'কল ও হোয়াটসঅ্যাপ হেল্পলাইন',
       mainCenterLabel: 'প্রধান কেন্দ্র (মছলন্দপুর)',
       mainCenterAddr: 'রাম সীতা পল্লী, তেঁতুলিয়া রোড, মছলন্দপুর, পশ্চিমবঙ্গ',
+      mainCenterMapLink: 'গুগল ম্যাপে সঠিক অবস্থান দেখুন',
       contactWaDirect: 'সরাসরি হোয়াটসঅ্যাপে কথা বলুন',
       formTitle: 'অনলাইন রেজিস্ট্রেশন / ভর্তির ফর্ম',
       formSub: 'আপনার পছন্দের শাখা ও কোর্স বেছে নিন এবং তাৎক্ষণিক ভর্তির তথ্য জানুন।',
@@ -267,6 +312,25 @@
       janPoint3: 'প্র্যাকটিক্যাল উদাহরণ, GST বিলিং ও ইন্টারভিউ প্রস্তুতি',
       janBookBtn: 'জানুয়ারি ব্যাচে ভর্তি হোন',
       janWaBtn: 'জানুয়ারি ব্যাচের হোয়াটসঅ্যাপ',
+      madhFormKicker: 'মাধ্যমিক পরীক্ষা শেষে মক টেস্ট ও স্কলারশিপ ভর্তি · মছলন্দপুর',
+      madhFormHeading: 'মাধ্যমিক মক টেস্ট ও কম্পিউটার ভর্তি আবেদন ফর্ম',
+      madhFormSub:
+        'মাধ্যমিক পরীক্ষা শেষে ফলাফল বেরোনোর আগের দিনগুলো উপযুক্তভাবে ব্যবহার করুন কম্পিউটার শিক্ষার সাথে। পরীক্ষা শেষের পরের রবিবার মক টেস্টে (সিলেবাস: ম্যাথ এবং জি.আই.) অংশগ্রহণ করে জিতে নিন ১০০% পর্যন্ত ফ্রি কোর্স।',
+      madhExamTag: 'মক টেস্ট · মাধ্যমিক পরীক্ষা শেষের পরের রবিবার',
+      madhSyllabusTag: 'সিলেবাস: ম্যাথ এবং জি.আই.',
+      madhRank1: '১ম শিক্ষার্থী',
+      madhPrize1: 'সম্পূর্ণ ফ্রিতে কোর্স',
+      madhRank2: '২য় শিক্ষার্থী',
+      madhPrize2: '৫০% ছাড়',
+      madhRank3: '৩য় শিক্ষার্থী',
+      madhPrize3: '২৫% ছাড়',
+      madhRank4: 'অংশগ্রহণকারী সকলের জন্য',
+      madhPrize4: '১০% ছাড়',
+      madhVenueNote:
+        'মছলন্দপুর, রামসীতা পল্লী - ৭৪৩২৮৯ · রামকৃষ্ণ মিশনের প্রাক্তন ছাত্র ও শিক্ষক দ্বারা পরিচালিত (১০০% প্র্যাকটিক্যাল) · ভারত সরকার স্বীকৃত AIYCSM সার্টিফিকেট',
+      madhPanelTitle: 'মাধ্যমিক মক টেস্ট ও কম্পিউটার ভর্তি ফর্ম',
+      madhPanelSub: 'নিচের সমস্ত তথ্য এবং পাসপোর্ট সাইজ ছবি আপলোড করে নাম নথিভুক্ত করুন।',
+      madhLimitedSeats: 'সীমিত আসন',
     },
   };
 
@@ -791,7 +855,11 @@
       district: { en: 'North 24 Parganas', bn: 'উত্তর ২৪ পরগনা' },
       phone: '7003440263 / 8642895112',
       timings: { en: 'Mon – Sun · 8:00 AM – 8:00 PM', bn: 'সোম – রবি · সকাল ৮:০০ – রাত ৮:০০' },
-      mapsQuery: 'Ram Sita Pally, Tetulia Road, Maslandapur, West Bengal',
+      locationLabel: {
+        en: 'Maslandapur Main Center · Google Maps',
+        bn: 'মছলন্দপুর প্রধান কেন্দ্র · গুগল ম্যাপস',
+      },
+      mapsQuery: '22.856083,88.751389',
       isMain: true,
     },
     {
@@ -1337,6 +1405,15 @@
           '<span>' +
           escapeHtml(c.timings[state.lang]) +
           '</span></span>' +
+          (c.locationLabel
+            ? '<a href="' +
+              escapeHtml(mapsUrl) +
+              '" target="_blank" rel="noopener noreferrer" class="center-meta-item center-phone-link">' +
+              getSvgIcon('mapPin', c.isMain ? 'icon-sm text-amber' : 'icon-sm') +
+              '<span>' +
+              escapeHtml(c.locationLabel[state.lang]) +
+              '</span></a>'
+            : '') +
           '    </div>' +
           '  </div>' +
           '  <div class="center-actions">' +
@@ -1674,6 +1751,616 @@
     });
   }
 
+  // Client-side image resize & JPEG compression for Passport Photo
+  function compressImageFile(file, maxDim, quality, callback) {
+    var reader = new FileReader();
+    reader.onload = function (ev) {
+      var rawDataUrl = ev.target && ev.target.result ? String(ev.target.result) : '';
+      var img = new Image();
+      img.onload = function () {
+        var w = img.width || 350;
+        var h = img.height || 450;
+        if (w > maxDim || h > maxDim) {
+          if (w >= h) {
+            h = Math.round((h * maxDim) / w);
+            w = maxDim;
+          } else {
+            w = Math.round((w * maxDim) / h);
+            h = maxDim;
+          }
+        }
+        try {
+          var canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          var ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, w, h);
+          ctx.drawImage(img, 0, 0, w, h);
+          var compressed = canvas.toDataURL('image/jpeg', quality);
+          callback(null, compressed);
+        } catch (_err) {
+          callback(null, rawDataUrl);
+        }
+      };
+      img.onerror = function () {
+        callback(new Error('Invalid image file'));
+      };
+      img.src = rawDataUrl;
+    };
+    reader.onerror = function () {
+      callback(new Error('Could not read file'));
+    };
+    reader.readAsDataURL(file);
+  }
+
+  // Submit Post-Madhyamik Form to Apps Script (Photo + Text) and/or Google Form /formResponse (Text only)
+  function submitMadhyamikBackend(payload) {
+    var sentAppsScript = false;
+    if (
+      MADHYAMIK_FORM_CONFIG &&
+      MADHYAMIK_FORM_CONFIG.appsScriptWebAppUrl &&
+      /^https:\/\/script\.google\.com\//.test(String(MADHYAMIK_FORM_CONFIG.appsScriptWebAppUrl).trim()) &&
+      typeof fetch === 'function'
+    ) {
+      try {
+        fetch(String(MADHYAMIK_FORM_CONFIG.appsScriptWebAppUrl).trim(), {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            formType: 'Post-Madhyamik Mock Test & Admission',
+            studentName: payload.studentName,
+            guardianName: payload.guardianName,
+            madhyamikYear: payload.madhyamikYear,
+            annualIncome: payload.annualIncome,
+            whatsapp: payload.whatsapp,
+            photoName: payload.photoName,
+            photoMimeType: 'image/jpeg',
+            photoBase64: payload.photoDataUrl ? payload.photoDataUrl.split(',')[1] || '' : '',
+          }),
+        }).catch(function () {});
+        sentAppsScript = true;
+      } catch (_err) {}
+    }
+
+    // Text-only fallback to Google Form /formResponse (Google Forms does not accept file uploads anonymously)
+    if (
+      MADHYAMIK_FORM_CONFIG &&
+      MADHYAMIK_FORM_CONFIG.googleFormResponseUrl &&
+      /^https:\/\/docs\.google\.com\/forms\//.test(String(MADHYAMIK_FORM_CONFIG.googleFormResponseUrl).trim())
+    ) {
+      var gfUrl = String(MADHYAMIK_FORM_CONFIG.googleFormResponseUrl)
+        .trim()
+        .replace(/\/viewform(\?.*)?$/i, '/formResponse');
+      var iframeId = 'vsMadhyamikGFormFrame';
+      var iframe = document.getElementById(iframeId);
+      if (!iframe) {
+        iframe = document.createElement('iframe');
+        iframe.id = iframeId;
+        iframe.name = iframeId;
+        iframe.className = 'hidden';
+        iframe.setAttribute('aria-hidden', 'true');
+        iframe.tabIndex = -1;
+        document.body.appendChild(iframe);
+      }
+      var hiddenForm = document.createElement('form');
+      hiddenForm.method = 'POST';
+      hiddenForm.action = gfUrl;
+      hiddenForm.target = iframeId;
+      hiddenForm.className = 'hidden';
+      var flds = MADHYAMIK_FORM_CONFIG.fields || {};
+      var pairs = [
+        [flds.studentName, payload.studentName],
+        [flds.guardianName, payload.guardianName],
+        [flds.madhyamikYear, payload.madhyamikYear],
+        [flds.annualIncome, payload.annualIncome],
+        [flds.whatsapp, payload.whatsapp],
+      ];
+      var count = 0;
+      for (var i = 0; i < pairs.length; i++) {
+        var key = pairs[i][0] ? String(pairs[i][0]).trim() : '';
+        if (!key) continue;
+        count++;
+        var inp = document.createElement('input');
+        inp.type = 'hidden';
+        inp.name = key;
+        inp.value = pairs[i][1] || '';
+        hiddenForm.appendChild(inp);
+      }
+      if (count > 0) {
+        document.body.appendChild(hiddenForm);
+        try {
+          hiddenForm.submit();
+        } catch (_e) {}
+        setTimeout(function () {
+          if (hiddenForm && hiddenForm.parentNode) hiddenForm.parentNode.removeChild(hiddenForm);
+        }, 1500);
+      }
+    }
+    return sentAppsScript;
+  }
+
+  // Dedicated Post-Madhyamik Mock Test & Scholarship Admission Form
+  function mountMadhyamikForm(mountEl, prefix) {
+    if (!mountEl) return;
+    var isBn = state.lang === 'bn';
+    var currentYear = new Date().getFullYear();
+    var years = [currentYear + 1, currentYear, currentYear - 1, currentYear - 2, currentYear - 3];
+    var yearOptions =
+      '<option value="">' +
+      (isBn ? '-- মাধ্যমিকের বছর নির্বাচন করুন --' : '-- Select Madhyamik Year --') +
+      '</option>';
+    for (var y = 0; y < years.length; y++) {
+      yearOptions += '<option value="' + years[y] + '">' + years[y] + '</option>';
+    }
+    yearOptions +=
+      '<option value="Before ' +
+      (currentYear - 3) +
+      '">' +
+      (isBn ? (currentYear - 3) + '-এর আগে' : 'Before ' + (currentYear - 3)) +
+      '</option>';
+
+    mountEl.innerHTML =
+      '<form class="admission-form" id="' +
+      prefix +
+      'Form" novalidate>' +
+      '  <div class="form-row-2">' +
+      '    <div>' +
+      '      <label class="form-label" for="' +
+      prefix +
+      'StudentName">' +
+      (isBn ? 'ছাত্র / ছাত্রীর সম্পূর্ণ নাম *' : 'Student Full Name *') +
+      '</label>' +
+      '      <input type="text" id="' +
+      prefix +
+      'StudentName" class="form-control" placeholder="' +
+      (isBn ? 'উদাহরণ: সৌম্যজিৎ মণ্ডল' : 'e.g. Soumyajit Mondal') +
+      '" autocomplete="name" />' +
+      '      <p class="form-error hidden" id="' +
+      prefix +
+      'StudentNameErr"></p>' +
+      '    </div>' +
+      '    <div>' +
+      '      <label class="form-label" for="' +
+      prefix +
+      'GuardianName">' +
+      (isBn ? 'অভিভাবকের নাম *' : "Guardian's Name *") +
+      '</label>' +
+      '      <input type="text" id="' +
+      prefix +
+      'GuardianName" class="form-control" placeholder="' +
+      (isBn ? 'পিতা / মাতা / অভিভাবকের নাম' : 'Father / Mother / Guardian Name') +
+      '" />' +
+      '      <p class="form-error hidden" id="' +
+      prefix +
+      'GuardianNameErr"></p>' +
+      '    </div>' +
+      '  </div>' +
+      '  <div class="form-row-2">' +
+      '    <div>' +
+      '      <label class="form-label" for="' +
+      prefix +
+      'Year">' +
+      (isBn ? 'মাধ্যমিক পরীক্ষার বছর *' : 'Madhyamik Exam Year *') +
+      '</label>' +
+      '      <select id="' +
+      prefix +
+      'Year" class="form-control">' +
+      yearOptions +
+      '</select>' +
+      '      <p class="form-error hidden" id="' +
+      prefix +
+      'YearErr"></p>' +
+      '    </div>' +
+      '    <div>' +
+      '      <label class="form-label" for="' +
+      prefix +
+      'Income">' +
+      (isBn ? 'পরিবারের বার্ষিক আয় (₹) *' : 'Annual Family Income (₹) *') +
+      '</label>' +
+      '      <input type="text" inputmode="numeric" id="' +
+      prefix +
+      'Income" class="form-control tabular-nums" placeholder="' +
+      (isBn ? 'উদাহরণ: ₹60,000' : 'e.g. ₹60,000') +
+      '" />' +
+      '      <p class="form-error hidden" id="' +
+      prefix +
+      'IncomeErr"></p>' +
+      '    </div>' +
+      '  </div>' +
+      '  <div>' +
+      '    <label class="form-label" for="' +
+      prefix +
+      'Whatsapp">' +
+      (isBn ? 'হোয়াটসঅ্যাপ নম্বর *' : 'WhatsApp Number *') +
+      '</label>' +
+      '    <input type="tel" inputmode="numeric" maxlength="14" id="' +
+      prefix +
+      'Whatsapp" class="form-control tabular-nums" placeholder="' +
+      (isBn ? '১০ সংখ্যার হোয়াটসঅ্যাপ নম্বর' : '10-digit WhatsApp mobile number') +
+      '" autocomplete="tel" />' +
+      '    <p class="form-error hidden" id="' +
+      prefix +
+      'WhatsappErr"></p>' +
+      '  </div>' +
+      '  <div>' +
+      '    <label class="form-label" for="' +
+      prefix +
+      'Photo">' +
+      (isBn ? 'পাসপোর্ট সাইজ ছবি *' : 'Passport Size Photo *') +
+      '</label>' +
+      '    <div class="photo-upload-box" id="' +
+      prefix +
+      'PhotoBox">' +
+      '      <div class="photo-preview-frame" id="' +
+      prefix +
+      'PhotoPreview">' +
+      '        <span>' +
+      (isBn ? 'ছবির প্রিভিউ' : 'Photo Preview') +
+      '</span>' +
+      '      </div>' +
+      '      <div class="photo-upload-controls">' +
+      '        <input type="file" id="' +
+      prefix +
+      'Photo" class="photo-file-input" accept="image/jpeg,image/png,image/webp" />' +
+      '        <div class="photo-file-meta">' +
+      '          <span id="' +
+      prefix +
+      'PhotoMeta">' +
+      (isBn ? 'JPG / PNG পাসপোর্ট সাইজ ছবি আপলোড করুন' : 'Select JPG or PNG passport photo (max 5 MB)') +
+      '</span>' +
+      '          <button type="button" id="' +
+      prefix +
+      'PhotoClear" class="photo-remove-btn hidden">' +
+      (isBn ? 'ছবি মুছুন' : 'Remove') +
+      '</button>' +
+      '        </div>' +
+      '      </div>' +
+      '    </div>' +
+      '    <p class="photo-info-note">' +
+      (isBn
+        ? 'নোট: সরাসরি Google Form-এ ফাইল আপলোড করার জন্য গুগল অ্যাকাউন্টে লগইন প্রয়োজন হয়, তাই সাবমিট করার পর প্রিভিউ সহ হোয়াটসঅ্যাপ চ্যাটে ছবিটি সহজেই পাঠাতে পারবেন (অথবা Apps Script যুক্ত থাকলে স্বয়ংক্রিয়ভাবে Drive-এ সেভ হবে)।'
+        : 'Note: Google Forms does not support anonymous file uploads directly via /formResponse, so your photo is previewed here for WhatsApp submission (or saved automatically to Google Drive if Apps Script is connected).') +
+      '</p>' +
+      '    <p class="form-error hidden" id="' +
+      prefix +
+      'PhotoErr"></p>' +
+      '  </div>' +
+      '  <div>' +
+      '    <button type="submit" class="btn btn-crimson btn-lg btn-block">' +
+      getSvgIcon('whatsapp', 'icon-sm') +
+      '<span>' +
+      (isBn ? 'মক টেস্ট ও ভর্তির আবেদন জমা দিন' : 'Submit Mock Test & Admission Form') +
+      '</span>' +
+      '    </button>' +
+      '    <p class="form-footnote">' +
+      (isBn
+        ? 'মক টেস্টের সিলেবাস: ম্যাথ এবং জি.আই. · হোয়াটসঅ্যাপ সহায়তা: ' + INSTITUTE.primaryPhone
+        : 'Mock Test Syllabus: Math & G.I. · Official WhatsApp: ' + INSTITUTE.primaryPhone) +
+      '</p>' +
+      '  </div>' +
+      '</form>' +
+      '<div id="' +
+      prefix +
+      'Summary" class="hidden"></div>';
+
+    var formEl = document.getElementById(prefix + 'Form');
+    var nameInput = document.getElementById(prefix + 'StudentName');
+    var guardianInput = document.getElementById(prefix + 'GuardianName');
+    var yearInput = document.getElementById(prefix + 'Year');
+    var incomeInput = document.getElementById(prefix + 'Income');
+    var waInput = document.getElementById(prefix + 'Whatsapp');
+    var photoInput = document.getElementById(prefix + 'Photo');
+    var photoBox = document.getElementById(prefix + 'PhotoBox');
+    var photoPreview = document.getElementById(prefix + 'PhotoPreview');
+    var photoMeta = document.getElementById(prefix + 'PhotoMeta');
+    var photoClear = document.getElementById(prefix + 'PhotoClear');
+    var summaryBox = document.getElementById(prefix + 'Summary');
+
+    var nameErr = document.getElementById(prefix + 'StudentNameErr');
+    var guardianErr = document.getElementById(prefix + 'GuardianNameErr');
+    var yearErr = document.getElementById(prefix + 'YearErr');
+    var incomeErr = document.getElementById(prefix + 'IncomeErr');
+    var waErr = document.getElementById(prefix + 'WhatsappErr');
+    var photoErr = document.getElementById(prefix + 'PhotoErr');
+
+    var selectedPhoto = { dataUrl: '', name: '' };
+
+    function setFieldErr(inputEl, errEl, message) {
+      if (message) {
+        if (inputEl) {
+          inputEl.classList.add('has-error');
+          inputEl.setAttribute('aria-invalid', 'true');
+        }
+        errEl.innerHTML = getSvgIcon('alert', 'icon-sm') + '<span>' + escapeHtml(message) + '</span>';
+        errEl.classList.remove('hidden');
+      } else {
+        if (inputEl) {
+          inputEl.classList.remove('has-error');
+          inputEl.removeAttribute('aria-invalid');
+        }
+        errEl.innerHTML = '';
+        errEl.classList.add('hidden');
+      }
+    }
+
+    function resetPhotoPreview() {
+      selectedPhoto.dataUrl = '';
+      selectedPhoto.name = '';
+      photoInput.value = '';
+      photoBox.classList.remove('has-file');
+      photoPreview.innerHTML = '<span>' + (isBn ? 'ছবির প্রিভিউ' : 'Photo Preview') + '</span>';
+      photoMeta.textContent = isBn
+        ? 'JPG / PNG পাসপোর্ট সাইজ ছবি আপলোড করুন'
+        : 'Select JPG or PNG passport photo (max 5 MB)';
+      photoClear.classList.add('hidden');
+    }
+
+    nameInput.addEventListener('input', function () {
+      setFieldErr(nameInput, nameErr, '');
+    });
+    guardianInput.addEventListener('input', function () {
+      setFieldErr(guardianInput, guardianErr, '');
+    });
+    yearInput.addEventListener('change', function () {
+      setFieldErr(yearInput, yearErr, '');
+    });
+    incomeInput.addEventListener('input', function () {
+      setFieldErr(incomeInput, incomeErr, '');
+    });
+    waInput.addEventListener('input', function () {
+      setFieldErr(waInput, waErr, '');
+    });
+
+    photoClear.addEventListener('click', function () {
+      resetPhotoPreview();
+      setFieldErr(photoBox, photoErr, '');
+    });
+
+    photoInput.addEventListener('change', function () {
+      var file = photoInput.files && photoInput.files[0];
+      if (!file) {
+        resetPhotoPreview();
+        return;
+      }
+      if (!/^image\/(jpeg|jpg|png|webp)$/i.test(file.type)) {
+        resetPhotoPreview();
+        setFieldErr(
+          photoBox,
+          photoErr,
+          isBn ? 'শুধুমাত্র JPG, PNG বা WEBP ছবি আপলোড করুন।' : 'Please select a JPG, PNG, or WEBP image file.'
+        );
+        return;
+      }
+      if (file.size > 5 * 1024 * 1024) {
+        resetPhotoPreview();
+        setFieldErr(
+          photoBox,
+          photoErr,
+          isBn ? 'ছবির সাইজ ৫ MB-এর কম হতে হবে।' : 'Photo file size must be under 5 MB.'
+        );
+        return;
+      }
+
+      setFieldErr(photoBox, photoErr, '');
+      compressImageFile(file, 600, 0.82, function (err, dataUrl) {
+        if (err || !dataUrl) {
+          resetPhotoPreview();
+          setFieldErr(
+            photoBox,
+            photoErr,
+            isBn ? 'ছবিটি প্রসেস করা যায়নি। অন্য ছবি দিন।' : 'Could not load image preview. Try another photo.'
+          );
+          return;
+        }
+        selectedPhoto.dataUrl = dataUrl;
+        selectedPhoto.name = file.name;
+        photoBox.classList.add('has-file');
+        photoPreview.innerHTML =
+          '<img src="' + escapeHtml(dataUrl) + '" alt="Selected passport size photo" />';
+        photoMeta.textContent = file.name;
+        photoClear.classList.remove('hidden');
+      });
+    });
+
+    formEl.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var valid = true;
+
+      var sName = nameInput.value.trim();
+      var gName = guardianInput.value.trim();
+      var mYear = yearInput.value.trim();
+      var rawIncome = incomeInput.value.trim();
+      var cleanWa = waInput.value.replace(/\D/g, '');
+
+      if (sName.length < 2) {
+        setFieldErr(
+          nameInput,
+          nameErr,
+          isBn ? 'অনুগ্রহ করে ছাত্র/ছাত্রীর সম্পূর্ণ নাম লিখুন।' : 'Please enter the student full name.'
+        );
+        valid = false;
+      } else {
+        setFieldErr(nameInput, nameErr, '');
+      }
+
+      if (gName.length < 2) {
+        setFieldErr(
+          guardianInput,
+          guardianErr,
+          isBn ? 'অনুগ্রহ করে অভিভাবকের নাম লিখুন।' : "Please enter the guardian's name."
+        );
+        valid = false;
+      } else {
+        setFieldErr(guardianInput, guardianErr, '');
+      }
+
+      if (!mYear) {
+        setFieldErr(
+          yearInput,
+          yearErr,
+          isBn ? 'মাধ্যমিক পরীক্ষার বছর নির্বাচন করুন।' : 'Please select Madhyamik exam year.'
+        );
+        valid = false;
+      } else {
+        setFieldErr(yearInput, yearErr, '');
+      }
+
+      if (!rawIncome || !/\d/.test(rawIncome)) {
+        setFieldErr(
+          incomeInput,
+          incomeErr,
+          isBn ? 'অনুগ্রহ করে পরিবারের বার্ষিক আয় লিখুন।' : 'Please enter annual family income.'
+        );
+        valid = false;
+      } else {
+        setFieldErr(incomeInput, incomeErr, '');
+      }
+
+      if (!/^[6-9]\d{9}$/.test(cleanWa)) {
+        setFieldErr(
+          waInput,
+          waErr,
+          isBn
+            ? 'সঠিক ১০ সংখ্যার হোয়াটসঅ্যাপ নম্বর লিখুন।'
+            : 'Enter a valid 10-digit Indian WhatsApp number.'
+        );
+        valid = false;
+      } else {
+        setFieldErr(waInput, waErr, '');
+      }
+
+      if (!selectedPhoto.dataUrl) {
+        setFieldErr(
+          photoBox,
+          photoErr,
+          isBn ? 'অনুগ্রহ করে পাসপোর্ট সাইজ ছবি আপলোড করুন।' : 'Please upload a passport-size photo.'
+        );
+        valid = false;
+      } else {
+        setFieldErr(photoBox, photoErr, '');
+      }
+
+      if (!valid) return;
+
+      var payload = {
+        studentName: sName,
+        guardianName: gName,
+        madhyamikYear: mYear,
+        annualIncome: rawIncome,
+        whatsapp: '+91 ' + cleanWa,
+        photoName: selectedPhoto.name,
+        photoDataUrl: selectedPhoto.dataUrl,
+      };
+
+      var sentAppsScript = submitMadhyamikBackend(payload);
+
+      var formattedMsg = [
+        'Post-Madhyamik Mock Test & Admission — ' + INSTITUTE.nameEn + ' (' + INSTITUTE.nameBn + ')',
+        '----------------------------------------',
+        'Student Name: ' + sName,
+        "Guardian's Name: " + gName,
+        'Madhyamik Year: ' + mYear,
+        'Annual Income: ' + rawIncome,
+        'WhatsApp No.: +91 ' + cleanWa,
+        'Passport Photo: ' + (selectedPhoto.name || 'Attached'),
+        '----------------------------------------',
+        'Registering for Post-Madhyamik Sunday Mock Test (Math & G.I.) & Computer Admission.',
+      ].join('\n');
+
+      var waUrl = buildWhatsAppUrl(formattedMsg);
+
+      summaryBox.innerHTML =
+        '<div class="summary-box">' +
+        '  <div class="summary-head">' +
+        '    <span style="color:#047857;margin-top:2px">' +
+        getSvgIcon('checkCircle', 'icon-md') +
+        '</span>' +
+        '    <div>' +
+        '      <h4 class="summary-title">' +
+        (isBn ? 'মক টেস্ট ও ভর্তির আবেদন প্রস্তুত!' : 'Admission & Mock Test Application Ready!') +
+        '</h4>' +
+        '      <p class="summary-desc">' +
+        (isBn
+          ? 'নিচের বাটনে ক্লিক করে হোয়াটসঅ্যাপে (' +
+            INSTITUTE.primaryPhone +
+            ') তথ্য পাঠান এবং চ্যাটে আপনার পাসপোর্ট ছবিটি অ্যাটাচ করে দিন।'
+          : 'Click below to send your details to ' +
+            INSTITUTE.primaryPhone +
+            ' on WhatsApp, and attach your passport-size photo in the WhatsApp chat' +
+            (sentAppsScript ? ' (also saved automatically to Google Drive/Sheet).' : '.')) +
+        '</p>' +
+        '    </div>' +
+        '  </div>' +
+        '  <div class="summary-photo-row">' +
+        '    <img src="' +
+        escapeHtml(selectedPhoto.dataUrl) +
+        '" alt="Passport Photo" class="summary-photo-thumb" />' +
+        '    <div class="summary-photo-meta">' +
+        '      <strong>' +
+        (isBn ? 'আপলোড করা পাসপোর্ট ছবি:' : 'Attached Passport Photo:') +
+        '</strong><br />' +
+        escapeHtml(selectedPhoto.name) +
+        '    </div>' +
+        '  </div>' +
+        '  <pre class="summary-preview">' +
+        escapeHtml(formattedMsg) +
+        '</pre>' +
+        '  <div class="summary-actions">' +
+        '    <a href="' +
+        escapeHtml(waUrl) +
+        '" target="_blank" rel="noopener noreferrer" class="btn btn-emerald summary-wa-btn">' +
+        getSvgIcon('whatsapp', 'icon-sm') +
+        '<span>' +
+        (isBn
+          ? 'হোয়াটসঅ্যাপে পাঠান (' + INSTITUTE.primaryPhone + ')'
+          : 'Send via WhatsApp (' + INSTITUTE.primaryPhone + ')') +
+        '</span></a>' +
+        '    <button type="button" id="' +
+        prefix +
+        'CopyBtn" class="btn btn-outline-navy">' +
+        getSvgIcon('copy', 'icon-sm') +
+        '<span>' +
+        (isBn ? 'কপি করুন' : 'Copy Details') +
+        '</span></button>' +
+        '    <button type="button" id="' +
+        prefix +
+        'EditBtn" class="btn btn-soft">' +
+        getSvgIcon('rotate', 'icon-sm') +
+        '<span>' +
+        (isBn ? 'পরিবর্তন করুন' : 'Edit') +
+        '</span></button>' +
+        '  </div>' +
+        '</div>';
+
+      formEl.classList.add('hidden');
+      summaryBox.classList.remove('hidden');
+
+      var copyBtn = document.getElementById(prefix + 'CopyBtn');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', function () {
+          copyToClipboard(formattedMsg, function () {
+            copyBtn.innerHTML =
+              getSvgIcon('check', 'icon-sm') + '<span>' + (isBn ? 'কপি হয়েছে' : 'Copied') + '</span>';
+            setTimeout(function () {
+              copyBtn.innerHTML =
+                getSvgIcon('copy', 'icon-sm') + '<span>' + (isBn ? 'কপি করুন' : 'Copy Details') + '</span>';
+            }, 2200);
+          });
+        });
+      }
+
+      var editBtn = document.getElementById(prefix + 'EditBtn');
+      if (editBtn) {
+        editBtn.addEventListener('click', function () {
+          summaryBox.classList.add('hidden');
+          formEl.classList.remove('hidden');
+        });
+      }
+    });
+  }
+
   // Silent Auto-Submission to Google Form via hidden iframe (works on all browsers incl. file://)
   function submitToGoogleForm(payload) {
     if (!GOOGLE_FORM_CONFIG || !GOOGLE_FORM_CONFIG.formResponseUrl) {
@@ -1912,6 +2599,7 @@
     renderCourses();
     renderMentors();
     renderCenters();
+    mountMadhyamikForm(document.getElementById('madhyamikFormMount'), 'madhyamik');
     mountAdmissionForm(
       document.getElementById('inlineFormMount'),
       'inline',
@@ -2084,6 +2772,14 @@
         bn: 'ট্যালি ও GST (বাংলা ভাষায়) — আগামী জানুয়ারি থেকে শুরু!',
       },
       topic: 'Tally Prime with GST (Starting From January)',
+    },
+    {
+      src: './assets/aistudio/image_82cc48cd.png',
+      title: {
+        en: 'Post-Madhyamik Mock Test & Scholarship (Up to 100% Free Course)',
+        bn: 'মাধ্যমিক পরীক্ষা শেষে মক টেস্ট ও স্কলারশিপ (১০০% ফ্রি কোর্স সুযোগ)',
+      },
+      topic: 'Post-Madhyamik Mock Test & Computer Admission Scholarship',
     },
     {
       src: './assets/aistudio/WhatsApp_Image_2026-11-24_at_6.07.41_PM_64cdd760.jpeg',
